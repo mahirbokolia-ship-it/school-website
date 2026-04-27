@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Michael Sr. Sec. School | 3D Excellence Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 3D Particle System -->
+    <canvas id="particles"></canvas>
+    
+    <!-- 3D Cursor Trail -->
+    <div class="cursor-trail"></div>
+    <div class="cursor-glow"></div>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <i class="fas fa-school"></i>
+                <h1>St. Michael</h1>
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="modal-overlay">
+        <div class="admin-card">
+            <div class="admin-header">
+                <i class="fas fa-user-shield"></i>
+                <h3>Principal Control Panel</h3>
+            </div>
+            <div class="admin-form">
+                <input type="text" id="adminUser" placeholder="👤 Principal" value="principal">
+                <input type="password" id="adminPass" placeholder="🔑 Password">
+                <button onclick="principalLogin()">
+                    <i class="fas fa-sign-in-alt"></i> Access Portal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-3d">
+                <div class="logo-text">
+                    <h2>St. Michael Sr. Sec. School</h2>
+                    <p>Rev. Jas Elanjikal, Principal</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" data-section="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#about" data-section="about"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="#admission" data-section="admission"><i class="fas fa-user-plus"></i> Admission</a></li>
+                <li><a href="#gallery" data-section="gallery"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="#datesheet" data-section="datesheet"><i class="fas fa-calendar-alt"></i> Date Sheet</a></li>
+                <li><a href="#syllabus" data-section="syllabus"><i class="fas fa-book"></i> Syllabus</a></li>
+                <li><a href="#videos" data-section="videos"><i class="fas fa-video"></i> Videos</a></li>
+                <li><a href="#" onclick="openAdmin()" class="admin-access"><i class="fas fa-crown"></i> Admin</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-title-3d">
+                <div class="title-plane">
+                    <h1>Welcome to</h1>
+                    <h1 class="main-title">St. Michael</h1>
+                    <h2>Sr. Sec. School</h2>
+                </div>
+            </div>
+            <p class="hero-subtitle">Excellence in Education • Nurturing Future Leaders</p>
+            <div class="hero-buttons">
+                <a href="#admission" class="btn-3d primary">
+                    <span>🎓 Apply Now</span>
+                </a>
+                <a href="#about" class="btn-3d secondary">
+                    <span>📖 Explore</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-3d-bg">
+            <div class="floating-cube"></div>
+            <div class="floating-sphere"></div>
+            <div class="floating-pyramid"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <h2 class="section-title gradient-text">About Our Legacy</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <div class="principal-card">
+                        <div class="principal-photo"></div>
+                        <div class="principal-info">
+                            <h3>Rev. Jas Elanjikal</h3>
+                            <p class="principal-title">Esteemed Principal</p>
+                            <p>Visionary leadership shaping generations of excellence.</p>
+                        </div>
+                    </div>
+                    <p>Under the divine guidance of Rev. Jas Elanjikal, St. Michael Sr. Sec. School stands as a beacon of holistic education, blending academic rigor with moral values.</p>
+                </div>
+                <div class="stats-3d">
+                    <div class="stat-card">
+                        <div class="stat-number">5000</div>
+                        <div class="stat-label">Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">120</div>
+                        <div class="stat-label">Faculty</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">30</div>
+                        <div class="stat-label">Years</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admission Section -->
+    <section id="admission" class="section admission-section">
+        <div class="container">
+            <h2 class="section-title gradient-text">Admission 2024 Open</h2>
+            <div class="admission-grid">
+                <div class="admission-card-3d">
+                    <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Nursery to XII</h3>
+                    <p>Classes LKG to 12th - All Streams</p>
+                </div>
+                <div class="admission-card-3d">
+                    <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3>Apply Online</h3>
+                    <p>24/7 Application Portal</p>
+                </div>
+                <div class="admission-card-3d">
+                    <div class="card-icon"><i class="fas fa-file-download"></i></div>
+                    <h3>Forms Ready</h3>
+                    <p>Download Prospectus & Forms</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section gallery-section">
+        <div class="container">
+            <h2 class="section-title gradient-text">Gallery ✨</h2>
+            <div class="gallery-grid" id="adminGallery">
+                <div class="upload-zone" onclick="document.getElementById('galleryInput').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>👑 Principal: Upload Photos Here</p>
+                </div>
+                <input type="file" id="galleryInput" multiple accept="image/*" style="display:none;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Date Sheet Section -->
+    <section id="datesheet" class="section datesheet-section">
+        <div class="container">
+            <h2 class="section-title gradient-text">Date Sheet 📅</h2>
+            <div class="datesheet-grid" id="adminDatesheet">
+                <div class="upload-zone" onclick="document.getElementById('datesheetInput').click()">
+                    <i class="fas fa-calendar-plus"></i>
+                    <p>👑 Principal: Upload Date Sheets</p>
+                </div>
+                <input type="file" id="datesheetInput" accept=".pdf" style="display:none;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Syllabus Section -->
+    <section id="syllabus" class="section syllabus-section">
+        <div class="container">
+            <h2 class="section-title gradient-text">Syllabus 📚</h2>
+            <div class="syllabus-grid" id="adminSyllabus">
+                <div class="upload-zone" onclick="document.getElementById('syllabusInput').click()">
+                    <i class="fas fa-book-open"></i>
+                    <p>👑 Principal: Upload Syllabus</p>
+                </div>
+                <input type="file" id="syllabusInput" multiple accept=".pdf" style="display:none;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos" class="section videos-section">
+        <div class="container">
+            <h2 class="section-title gradient-text">Video Gallery 🎥</h2>
+            <div class="videos-grid">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+                    <h4>School Annual Day 2023</h4>
+                </div>
+                <div class="video-placeholder">
+                    <i class="fas fa-video"></i>
+                    <p>More videos coming soon...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-header">
+            <div class="admin-welcome">
+                <i class="fas fa-crown gold"></i>
+                <h3>Principal Dashboard</h3>
+                <p>Rev. Jas Elanjikal</p>
+            </div>
+            <button class="logout-btn" onclick="logoutAdmin()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        <div class="admin-nav">
+            <button class="admin-tab active" data-tab="gallery">🖼️ Gallery</button>
+            <button class="admin-tab" data-tab="datesheet">📅 Date Sheet</button>
+            <button class="admin-tab" data-tab="syllabus">📚 Syllabus</button>
+        </div>
+        <div class="admin-content">
+            <div class="tab-content active" id="gallery-tab">
+                <div class="upload-area">
+                    <input type="file" id="adminGalleryUpload" multiple accept="image/*">
+                    <label for="adminGalleryUpload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & Drop Images or Click</p>
+                    </label>
+                    <button onclick="uploadAdminGallery()">Upload Gallery</button>
+                </div>
+            </div>
+            <div class="tab-content" id="datesheet-tab">
+                <div class="upload-area">
+                    <input type="file" id="adminDatesheetUpload" accept=".pdf">
+                    <label for="adminDatesheetUpload">
+                        <i class="fas fa-file-pdf"></i>
+                        <p>Date Sheet PDF</p>
+                    </label>
+                    <button onclick="uploadAdminDatesheet()">Upload</button>
+                </div>
+            </div>
+            <div class="tab-content" id="syllabus-tab">
+                <div class="upload-area">
+                    <input type="file" id="adminSyllabusUpload" multiple accept=".pdf">
+                    <label for="adminSyllabusUpload">
+                        <i class="fas fa-books"></i>
+                        <p>Syllabus PDFs</p>
+                    </label>
+                    <button onclick="uploadAdminSyllabus()">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
